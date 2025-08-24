@@ -13,7 +13,9 @@ const server = http.createServer((req, res) => {
         res.write(homePage)
 
         res.end()
-    } else if (req.url === '/logo.svg') {
+    }
+
+    else if (req.url === '/logo.svg') {
         res.writeHead(200, {'content-type': 'image/svg+xml'})
         res.write(homeLogo)
 
