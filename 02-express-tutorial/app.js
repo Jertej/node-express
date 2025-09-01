@@ -1,48 +1,18 @@
-const http = require('http')
-const { readFileSync } = require('fs')
+const express = require('express');
+const path = require('path');
 
-const homePage = readFileSync('./navbar-app/index.html')
-const homeLogo = readFileSync('./navbar-app/logo.svg')
-const homeStyles = readFileSync('./navbar-app/styles.css')
-const homeJs = readFileSync('./navbar-app/browser-app.js')
+const app = express();
 
+app.use(express.static('./public'))
 
-const server = http.createServer((req, res) => {
-    if (req.url === '/') {
-        res.writeHead(200, {'content-type': 'text/html'})
-        res.write(homePage)
+app.get('/', (req, res) => {
+    res.status(200).sendFile(path.join(__dirname, 'navbar-app', 'index.html'))
+})
 
-        res.end()
-    }
+app.all('*', (req, res) => {
+    res.status(404).send('<h1>Resource not found</h1>')
+})
 
-    else if (req.url === '/logo.svg') {
-        res.writeHead(200, {'content-type': 'image/svg+xml'})
-        res.write(homeLogo)
-
-        res.end()
-    }
-
-    else if (req.url === '/styles.css') {
-        res.writeHead(200, {'content-type': 'text/css'})
-        res.write(homeStyles)
-
-        res.end()
-    }
-
-    else if (req.url === '/browser-app.js') {
-        res.writeHead(200, {'content-type': 'text/javascript'})
-        res.write(homeJs)
-
-        res.end()
-    }
-
-    else {
-        res.writeHead(404, {'content-type': 'text/html'})
-        res.write('<h1>Opps something went wrong<h1/>')
-
-        res.end()
-    }
-
-});
-
-server.listen(5001);
+app.listen(5001, () => {
+    console.log('listen port 5001');
+})
