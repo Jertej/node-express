@@ -1,17 +1,9 @@
 const express = require('express')
+const morgan = require('morgan')
+
 const app = express()
 
-const logger = ({url, method}, res, next) => {
-    const time = new Date().getFullYear()
-
-    console.log(url, 'url')
-    console.log(method, 'method')
-    console.log(time, 'time')
-
-    next()
-}
-
-app.use(logger)
+app.use(morgan('tiny'))
 
 app.get('/', (req, res) => {
     res.send('Home page')
