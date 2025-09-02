@@ -11,11 +11,13 @@ const logger = ({url, method}, res, next) => {
     next()
 }
 
-app.get('/', logger, (req, res) => {
+app.use(logger)
+
+app.get('/', (req, res) => {
     res.send('Home page')
 })
 
-app.get('/about', logger, (req, res) => {
+app.get('/about', (req, res) => {
     res.send('About page')
 })
 
