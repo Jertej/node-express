@@ -1,26 +1,22 @@
 const express = require('express')
-const { products } = require('./data')
+const app = express()
 
-const app = express();
+const logger = ({url, method}, res, next) => {
+    const time = new Date().getFullYear()
 
-app.get('/', (req, res) => {
-    res.send('<h1>Go to products: <a href="api/products">products</a></h1>')
+    console.log(url, 'url')
+    console.log(method, 'method')
+    console.log(time, 'time')
+
+    next()
+}
+
+app.get('/', logger, (req, res) => {
+    res.send('Home page')
 })
 
-app.get('/api/products', (req, res) => {
-    res.json(products)
-})
-
-app.get('/api/products/:id', (req, res) => {
-    const product = products.find((item) => {
-        return item.id === Number(req.params.id)
-    })
-
-    if (product) {
-        return res.json(product)
-    } else {
-        return res.status(404).send('product not exist')
-    }
+app.get('/about', logger, (req, res) => {
+    res.send('About page')
 })
 
 app.listen(5001, () => {
